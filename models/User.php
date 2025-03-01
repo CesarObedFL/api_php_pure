@@ -18,4 +18,35 @@ class User extends BaseModel {
         parent::__construct();
     }
 
+    // getters and setters
+    public function set_fullname($fullname)
+    {
+        $this->fullname = $fullname;
+    }
+
+    public function get_fullname()
+    {
+        return $this->fullname;
+    }
+
+    public function get_email()
+    {
+        return $this->email;
+    }
+
+    public function get_role()
+    {
+        return $this->role;
+    }
+
+    public function set_password($password)
+    {
+        $this->password = $password;
+    }
+
+    public function get_password()
+    {
+        return $this->password;
+    }
+
 }
