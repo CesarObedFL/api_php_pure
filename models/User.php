@@ -49,4 +49,13 @@ class User extends BaseModel {
         return $this->password;
     }
 
+    public function save()
+    {
+        $sql = "INSERT INTO User(fullname, email, password, role) VALUES('{$this->fullname}', '{$this->email}', '{$this->password}', {$this->role});";
+
+        $save = $this->db->query($sql);
+
+        return $save;
+    }
+
 }
