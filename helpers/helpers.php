@@ -17,5 +17,20 @@ class Helpers {
         );
     }
 
+    /**
+     * 
+     */
+    public static function create_header($user)
+    {
+        $header = json_encode([
+            // type = Json Web Token
+            'typ' => 'JWT',
+            // algorithm = HS256
+            'alg' => 'HS256'
+        ]);
+
+        
+    }
+
 
 }
