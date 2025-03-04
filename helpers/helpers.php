@@ -42,6 +42,18 @@ class Helpers {
             'rol' => $user->role,
         
         ]);
+
+        $secret = 'secret_key';
+
+        $base64_url_header = self::base64_url_encode($header);
+        $base64_url_payload = self::base64_url_encode($payload);
+
+        $signature = hash_hmac('sha256', $base64_url_header . '.' . $base64_url_payload, $secret, true);
+        $base64_url_signature = base64_url_encode($signature);
+
+        $jwt = $base64_url_header . '.' . $base64_url_payload . '.' . $base64_url_signature;
+
+        return $jwt;
     }
 
 
