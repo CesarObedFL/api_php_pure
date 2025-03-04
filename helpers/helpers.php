@@ -29,7 +29,19 @@ class Helpers {
             'alg' => 'HS256'
         ]);
 
+        $payload = json_encode([
+            // issuer = JWT transmitter
+            'iss' => 'domain.com',
+            // subject = JWT subject, generally the user
+            'sub' => $user,
+            // issued at = JWT transmitter hour
+            'iat' => time(),
+            // expiration time
+            'exp' => time() + 3600,
+            // role = user role
+            'rol' => $user->role,
         
+        ]);
     }
 
 
