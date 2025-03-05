@@ -4,6 +4,16 @@
 class Helpers {
 
     /**
+     * redirect function
+     * 
+     * @param String with the url to redirect
+     */
+    public static function redirect($url)
+    {
+        echo "<script>location.href = '".$url."';</script>";
+    }
+
+    /**
      * encoded URL base 64 function to the JWT
      * 
      * @param String to encode
