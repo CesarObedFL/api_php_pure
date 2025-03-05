@@ -28,7 +28,10 @@ class Helpers {
     }
 
     /**
+     * function to create the header with the JWT token in the login function
      * 
+     * @param Object with the user created/loged
+     * @return String with the JWT already decoded
      */
     public static function create_header($user)
     {
