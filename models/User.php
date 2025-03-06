@@ -12,7 +12,7 @@ class User extends BaseModel {
     {
         $this->fullname = (isset($fullname)) ? $fullname : 'note 1';
         $this->email = (isset($email)) ? $email : 'example@test.com';
-        $this->password = (isset($password)) ? $password : '12345';
+        $this->password = (isset($password)) ? password_hash($password, PASSWORD_DEFAULT) : '12345';
         $this->role = (isset($role)) ? $role : 'user';
 
         parent::__construct();
