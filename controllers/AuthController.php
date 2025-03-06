@@ -1,7 +1,7 @@
 <?php
 
 
-class LoginController {
+class AuthController {
     public function login() {}
 
     public function register($fullname, $email, $password, $secret) 
