@@ -2,7 +2,21 @@
 
 
 class AuthController {
-    public function login() {}
+    public function login($email, $password, $secret) 
+    {
+        $user = User::find($email);
+
+        // Unauthorized
+        if ( !$user || !password_verify($password, $user->password) ) {
+            http_response_code(401); 
+            return json_encode(['error' => 'Credenciales inválidas']); 
+        }
+
+        $token = Helpers::create_header($user);
+
+        http_response_code(200);
+        return json_encode(['token' => $token]);
+    }
 
     public function register($fullname, $email, $password, $secret) 
     {
