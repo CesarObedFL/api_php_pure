@@ -33,7 +33,7 @@ class Helpers {
      * @param Object with the user created/loged
      * @return String with the JWT already decoded
      */
-    public static function create_header($user)
+    public static function create_jwt_header($user)
     {
         $header = json_encode([
             // type = Json Web Token
