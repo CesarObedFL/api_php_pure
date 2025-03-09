@@ -9,7 +9,7 @@ class AuthController {
         // Unauthorized
         if ( !$user || !password_verify($password, $user->password) ) {
             http_response_code(401); 
-            return json_encode(['error' => 'Credenciales inválidas']); 
+            return json_encode(['error' => 'Invalid credentials!...']); 
         }
 
         $token = Helpers::create_header($user);
