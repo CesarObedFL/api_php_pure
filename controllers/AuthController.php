@@ -27,6 +27,28 @@ class AuthController {
         return json_encode(['user' => ['fullname' => $user->fullname, 'email' => $user->email], 'token' => $token]);
     }
 
-    public function logout() {}
+    public function logout() 
+    {
+        $headers = getallheaders();
+        $jwt = $headers['Authorization'] ?? null;
+
+        if (!$jwt) {
+            http_response_code(401);
+            return json_encode(['error' => 'JWT not provided']);
+        }
+
+        $jwt = str_replace('Bearer ', '', $jwt);
+
+        try {
+            //Aquí implementar la lógica de deslogueo, invalidación en la base de datos.
+
+            http_response_code(200);
+            return json_encode(['message' => 'Success logout!...']);
+
+        } catch (Exception $e) {
+            http_response_code(401);
+            return json_encode(['error' => 'Invalid JWT: ' . $e->getMessage()]);
+        }
+    }
 
 }
