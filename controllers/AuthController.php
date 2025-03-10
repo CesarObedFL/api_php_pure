@@ -2,7 +2,7 @@
 
 
 class AuthController {
-    public function login($email, $password, $secret) 
+    public static function login($email, $password, $secret) 
     {
         $user = User::find($email);
 
@@ -18,7 +18,7 @@ class AuthController {
         return json_encode(['token' => $token]);
     }
 
-    public function register($fullname, $email, $password, $secret) 
+    public static function register($fullname, $email, $password, $secret) 
     {
         $user = new User($fullname, $email, $password, 'user');
         $token = Helpers::create_jwt_header($user);
@@ -27,7 +27,7 @@ class AuthController {
         return json_encode(['user' => ['fullname' => $user->fullname, 'email' => $user->email], 'token' => $token]);
     }
 
-    public function logout() 
+    public static function logout() 
     {
         $headers = getallheaders();
         $jwt = $headers['Authorization'] ?? null;
