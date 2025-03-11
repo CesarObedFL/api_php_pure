@@ -38,6 +38,25 @@ switch ($segments[0]) {
                 break;
         }
         break;
+
+    case 'users':
+        switch ($method) {
+            case 'GET':
+                switch( $segments[1] ) {
+                    case 'get_all':
+                    break;
+                    case 'get_by_id':
+                    break;
+                }
+                break;
+            // another methods to UserController (POST, PUT, DELETE)
+            default:
+                http_response_code(405);
+                echo json_encode(['error' => 'Method not allowed']);
+                break;
+        }
+        break;
+
     default:
         http_response_code(404);
         echo json_encode(['error' => 'Route not found']);
