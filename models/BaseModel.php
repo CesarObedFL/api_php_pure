@@ -18,4 +18,14 @@ class BaseModel {
         $query = $this->db->query("SELECT * FROM $table ORDER BY id DESC");
         return $query;
     }
+
+    /**
+     * 
+     */
+    public static function retrieve($db_table, $object_id)
+    {
+        $db = Database::connect();
+        $object = $db->query("SELECT * FROM {$db_table} WHERE id = {$id}");
+        return $object->fetch_object();
+    }
 }
