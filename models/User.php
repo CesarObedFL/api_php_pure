@@ -13,10 +13,10 @@ class User extends BaseModel {
     public function __construct($fullname = null, $email = null, $password = null, $role = null)
     {
         $this->db = Database::connect();
-        $this->fullname = (isset($fullname)) ? $fullname : 'note 1';
-        $this->email = (isset($email)) ? $email : 'example@test.com';
-        $this->password = (isset($password)) ? password_hash($password, PASSWORD_DEFAULT) : '12345';
-        $this->role = (isset($role)) ? $role : 'user';
+        $this->fullname = (isset($fullname)) ? $this->db->real_escape_string($fullname) : 'note 1';
+        $this->email = (isset($email)) ? $this->db->real_escape_string($email) : 'example@test.com';
+        $this->password = (isset($password)) ? password_hash($this->db->real_escape_string($password), PASSWORD_DEFAULT) : '12345';
+        $this->role = (isset($role)) ? $this->db->real_escape_string($role) : 'user';
 
         parent::__construct();
     }
