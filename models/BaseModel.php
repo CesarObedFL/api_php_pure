@@ -25,7 +25,8 @@ class BaseModel {
     public static function retrieve($db_table, $object_id)
     {
         $db = Database::connect();
-        $object = $db->query("SELECT * FROM {$db_table} WHERE id = {$id}");
+        $object = $db->query("SELECT * FROM {$db_table} WHERE id = {$object_id}");
         return $object->fetch_object();
     }
+
 }
