@@ -33,7 +33,10 @@ class BaseModel {
     }
 
     /**
+     * @param String database table where reached the data
+     * @param String|Integer id of the table row which we wish delete the data
      * 
+     * @return Boolean with the operation result: true or false
      */
     public static function delete($db_table, $object_id)
     {
