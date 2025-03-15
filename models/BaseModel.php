@@ -20,7 +20,10 @@ class BaseModel {
     }
 
     /**
+     * @param String database table where reached the data
+     * @param String|Integer id of the table row which we can get the data
      * 
+     * @return Object with the data reached 
      */
     public static function retrieve($db_table, $object_id)
     {
