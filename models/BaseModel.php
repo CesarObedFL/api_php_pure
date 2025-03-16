@@ -13,10 +13,11 @@ class BaseModel {
     }
 
     // database functions 
-    public function get_all($table)
+    public static function get_all($db_table)
     {
-        $query = $this->db->query("SELECT * FROM $table ORDER BY id DESC");
-        return $query;
+        $db = Database::connect();
+        $$objects = $db->query("SELECT * FROM {$db_table} ORDER BY id DESC");
+        return $objects->fetch_object();
     }
 
     /**
