@@ -26,7 +26,25 @@ class UserController {
         return json_encode(['message' => 'User created successfully!', 'user' => $user]);
     }
 
-    public function read() {}
+    public function read($user_id) 
+    {
+        if ( !User::is_admin($user_id) ) {
+            http_response_code(403); 
+            echo json_encode(['error' => 'Forbidden 403: You aren\'t allowed to this resource' ]);
+            return;
+        }
+
+        $users = User::get_all();
+
+        if (!$users) {
+            http_response_code(404); // Not Found
+            echo json_encode(['error' => 'Not Found: users not found']);
+            return;
+        }
+
+        http_response_code(200);
+        echo json_encode([ 'users' => $users ]);
+    }
 
     public function update() {}
 
