@@ -16,8 +16,12 @@ class BaseModel {
     public static function get_all($db_table)
     {
         $db = Database::connect();
-        $$objects = $db->query("SELECT * FROM {$db_table} ORDER BY id DESC");
-        return $objects->fetch_object();
+        $objects = $db->query("SELECT * FROM {$db_table} ORDER BY id DESC");
+        $results = [];     
+        while ($row = $objects->fetch_assoc()) {
+            $results[] = $row;
+        }
+        return $results;
     }
 
     /**
