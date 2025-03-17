@@ -13,6 +13,12 @@ class BaseModel {
     }
 
     // database functions 
+
+    /**
+     * @param String database table where reached the data
+     * 
+     * @return Array of objects extracted of the database
+     */
     public static function get_all($db_table)
     {
         $db = Database::connect();
