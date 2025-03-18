@@ -49,6 +49,9 @@ class User extends BaseModel {
         return $this->password;
     }
 
+    /**
+     * function to save the values of the user into the database
+     */
     public function save()
     {
         $sql = "INSERT INTO users(fullname, email, password, role) VALUES('{$this->fullname}', '{$this->email}', '{$this->password}', {$this->role});";
