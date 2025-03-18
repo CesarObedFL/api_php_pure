@@ -61,6 +61,9 @@ class User extends BaseModel {
         return $save;
     }
 
+    /**
+     * function to update the values of the user into the database, you need to set the new values before use this 
+     */
     public function update()
     {
         $is_updated = $this->db->query("UPDATE users SET fullname = '{$this->get_fullname()}', email = '{$this->get_email()}', password = {$this->get_password()}' WHERE id = {$this->get_id()}");
