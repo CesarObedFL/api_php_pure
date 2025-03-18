@@ -8,17 +8,14 @@ class User extends BaseModel {
     public $password;
     public $role;
 
-    private $db;
-
     public function __construct($fullname = null, $email = null, $password = null, $role = null)
     {
-        $this->db = Database::connect();
+        parent::__construct();
+
         $this->fullname = (isset($fullname)) ? $this->db->real_escape_string($fullname) : 'note 1';
         $this->email = (isset($email)) ? $this->db->real_escape_string($email) : 'example@test.com';
         $this->password = (isset($password)) ? password_hash($this->db->real_escape_string($password), PASSWORD_DEFAULT) : '12345';
         $this->role = (isset($role)) ? $this->db->real_escape_string($role) : 'user';
-
-        parent::__construct();
     }
 
     // getters and setters
