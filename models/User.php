@@ -58,4 +58,13 @@ class User extends BaseModel {
         return $save;
     }
 
+    public function update()
+    {
+        $is_updated = $this->db->query("UPDATE users SET fullname = '{$this->get_fullname()}', email = '{$this->get_email()}', password = {$this->get_password()}' WHERE id = {$this->get_id()}");
+        if ( $is_updated ) {
+            return true;
+        }
+        return false;
+    }
+
 }
