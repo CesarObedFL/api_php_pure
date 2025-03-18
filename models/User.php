@@ -41,7 +41,7 @@ class User extends BaseModel {
 
     public function set_password($password)
     {
-        $this->password = $password;
+        $this->password = password_hash($this->db->real_escape_string($password), PASSWORD_DEFAULT);
     }
 
     public function get_password()
