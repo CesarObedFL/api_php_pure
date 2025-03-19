@@ -64,8 +64,12 @@ class User extends BaseModel {
     /**
      * function to update the values of the user into the database, you need to set the new values before use this 
      */
-    public function update()
+    public function update($new_data = [])
     {
+        $this->set_fullname($new_data['fullname']);
+        $this->set_email($new_data['email']);
+        $this->set_password($new_data['password']);
+
         $is_updated = $this->db->query("UPDATE users SET fullname = '{$this->get_fullname()}', email = '{$this->get_email()}', password = {$this->get_password()}' WHERE id = {$this->get_id()}");
         if ( $is_updated ) {
             return true;
