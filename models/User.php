@@ -29,6 +29,11 @@ class User extends BaseModel {
         return $this->fullname;
     }
 
+    public function set_email($email)
+    {
+        $this->email = $email;
+    }
+
     public function get_email()
     {
         return $this->email;
