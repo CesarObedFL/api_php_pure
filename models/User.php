@@ -68,6 +68,10 @@ class User extends BaseModel {
 
     /**
      * function to update the values of the user into the database, you need to set the new values before use this 
+     * 
+     * @param Array with the update data
+     * 
+     * @return Boolean with the result of the operation
      */
     public function update($new_data = [])
     {
