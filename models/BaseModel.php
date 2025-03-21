@@ -52,7 +52,7 @@ class BaseModel {
     public static function delete($db_table, $object_id)
     {
         $db = Database::connect();
-        $is_delete = $db->query("DELETE FROM products WHERE id = {$id}");
+        $is_delete = $db->query("DELETE FROM {$db_table} WHERE id = {$id}");
         return $is_delete;
     }
 }
