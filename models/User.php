@@ -54,6 +54,15 @@ class User extends BaseModel {
         return $this->password;
     }
 
+    public static function get_user_by_id($user_id)
+    {
+        $sql = "SELECT * FROM users WHERE id = {$user_id}";
+
+        $user = $this->db->query($sql);
+
+        return $user;
+    }
+
     /**
      * function to save the values of the user into the database
      */
