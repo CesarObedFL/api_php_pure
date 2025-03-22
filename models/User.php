@@ -54,6 +54,13 @@ class User extends BaseModel {
         return $this->password;
     }
 
+    /**
+     * function to get and specific user from the database
+     * 
+     * @param Integer with the id of the user
+     * 
+     * @return Object with the user
+     */
     public static function get_user_by_id($user_id)
     {
         $sql = "SELECT * FROM users WHERE id = {$user_id}";
