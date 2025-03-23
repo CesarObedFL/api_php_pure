@@ -71,6 +71,22 @@ class User extends BaseModel {
     }
 
     /**
+     * 
+     * 
+     * @param Integer with the id of the user
+     * 
+     * @return Boolean true or false
+     */
+    public static function is_admin($user_id)
+    {
+        $sql = "SELECT role FROM users WHERE id = {$user_id}";
+
+        $result = $this->db->query($sql);
+
+        return $result['role'] == 'admin' ? true : false;
+    }
+
+    /**
      * function to save the values of the user into the database
      */
     public function save()
