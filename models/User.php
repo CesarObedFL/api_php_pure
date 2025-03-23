@@ -71,7 +71,7 @@ class User extends BaseModel {
     }
 
     /**
-     * 
+     * function to check if an user is admin using his id
      * 
      * @param Integer with the id of the user
      * 
