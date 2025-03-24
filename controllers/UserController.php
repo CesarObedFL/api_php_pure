@@ -46,7 +46,21 @@ class UserController {
         echo json_encode([ 'users' => $users ]);
     }
 
-    public function update() {}
+    public function update($user_id, $new_data) {
+        $user = User::get_user_by_id($userId);
+
+        if (!$user) {
+            http_response_code(404);
+            echo json_encode(['error' => 'User not found']);
+            return;
+        }
+
+        $user->update($new_data);
+
+        http_response_code(200);
+        echo json_encode(['message' => 'User updated successfully!...']);
+
+    }
 
     public function delete() {}
 
