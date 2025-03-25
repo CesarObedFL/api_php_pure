@@ -62,6 +62,14 @@ class UserController {
 
     }
 
-    public function delete() {}
+    public function delete() {
+        if ( User::delete($db_table, $object_id) ) {
+            http_response_code(200);
+            echo json_encode(['message' => 'User deleted successfully!...']);
+        } else {
+            http_response_code(404);
+            echo json_encode(['error' => 'User not found']);
+        }
+    }
 
 }
