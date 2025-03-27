@@ -17,4 +17,35 @@ class Role extends BaseModel {
         
     }
 
+    // getters and setters
+    public function set_role($role)
+    {
+        $this->role = $role;
+    }
+
+    public function get_role()
+    {
+        return $this->role;
+    }
+
+    public function set_permits($permits)
+    {
+        $this->permits = $permits;
+    }
+
+    public function get_permits()
+    {
+        return $this->permits;
+    }
+
+    public function set_user($user_id)
+    {
+        $this->user_id = $user_id;
+    }
+
+    public function get_user()
+    {
+        return $this->user_id;
+    }
+
 }
