@@ -5,6 +5,7 @@ require_once $_SERVER['DOCUMENT_ROOT'].'/config/database.php';
 
 class BaseModel {
 
+    public $id;
     public $db;
 
     public function __construct()
