@@ -3,6 +3,7 @@
 require_once $_SERVER['DOCUMENT_ROOT'].'/models/BaseModel.php';
 
 class User extends BaseModel {
+    public $id;
     public $fullname;
     public $email;
     public $password;
@@ -11,7 +12,7 @@ class User extends BaseModel {
     public function __construct($fullname = null, $email = null, $password = null, $role = null)
     {
         parent::__construct();
-
+        $this->id = Helpers::create_UUID();
         $this->fullname = (isset($fullname)) ? $this->db->real_escape_string($fullname) : 'note 1';
         $this->email = (isset($email)) ? $this->db->real_escape_string($email) : 'example@test.com';
         $this->password = (isset($password)) ? password_hash($this->db->real_escape_string($password), PASSWORD_DEFAULT) : '12345';
