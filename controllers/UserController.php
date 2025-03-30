@@ -1,6 +1,8 @@
 <?php
 
 
+require_once $_SERVER['DOCUMENT_ROOT'].'/models/User.php';
+
 class UserController {
 
     public function create() 
