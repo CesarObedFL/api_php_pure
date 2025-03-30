@@ -1,5 +1,6 @@
 <?php
 
+require_once $_SERVER['DOCUMENT_ROOT'].'/helpers/Helpers.php';
 
 class AuthController {
     public static function login($email, $password, $secret) 
