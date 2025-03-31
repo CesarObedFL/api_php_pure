@@ -49,7 +49,7 @@ class UserController {
     }
 
     public function update($user_id, $new_data) {
-        $user = User::get_user_by_id($userId);
+        $user = User::get_user_by_id($user_id);
 
         if (!$user) {
             http_response_code(404);
