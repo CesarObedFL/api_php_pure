@@ -1,6 +1,7 @@
 <?php
 
 require_once $_SERVER['DOCUMENT_ROOT'].'/models/BaseModel.php';
+require_once $_SERVER['DOCUMENT_ROOT'].'/helpers/Helpers.php';
 
 class Role extends BaseModel {
     public $id;
