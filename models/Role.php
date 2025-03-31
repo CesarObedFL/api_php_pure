@@ -38,14 +38,15 @@ class Role extends BaseModel {
         return $this->permits;
     }
 
-    public function set_user($user_id)
+    public function set_user_id($user_id)
     {
         $this->user_id = $user_id;
     }
 
-    public function get_user()
+    public function get_user_id()
     {
         return $this->user_id;
     }
+    
 
 }
