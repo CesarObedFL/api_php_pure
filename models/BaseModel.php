@@ -13,6 +13,11 @@ class BaseModel {
         $this->db = Database::connect();
     }
 
+    public function get_id()
+    {
+        return $this->id;
+    }
+
     // database functions 
 
     /**
