@@ -10,6 +10,12 @@ class User extends BaseModel {
     public $password;
     public $role_id;
 
+    /**
+     * @param String $fullname; the entire name of the user
+     * @param String $email; the valid email of the user
+     * @param String $password; the plain password of the user
+     * @param Integer $role_id; the integer of the role from the roles table
+     */
     public function __construct($fullname = null, $email = null, $password = null, $role_id = null)
     {
         parent::__construct();
