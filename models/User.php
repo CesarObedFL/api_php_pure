@@ -8,16 +8,16 @@ class User extends BaseModel {
     public $fullname;
     public $email;
     public $password;
-    public $role;
+    public $role_id;
 
-    public function __construct($fullname = null, $email = null, $password = null, $role = null)
+    public function __construct($fullname = null, $email = null, $password = null, $role_id = null)
     {
         parent::__construct();
         $this->id = Helpers::create_UUID();
         $this->fullname = (isset($fullname)) ? $this->db->real_escape_string($fullname) : 'note 1';
         $this->email = (isset($email)) ? $this->db->real_escape_string($email) : 'example@test.com';
         $this->password = (isset($password)) ? password_hash($this->db->real_escape_string($password), PASSWORD_DEFAULT) : '12345';
-        $this->role = (isset($role)) ? $this->db->real_escape_string($role) : 'user';
+        $this->role_id = (isset($role_id)) ? $this->db->real_escape_string($role_id) : 1;
     }
 
     // getters and setters
