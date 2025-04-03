@@ -47,9 +47,9 @@ class User extends BaseModel {
         return $this->email;
     }
 
-    public function get_role()
+    public function get_role_id()
     {
-        return $this->role;
+        return $this->role_id;
     }
 
     public function set_password($password)
