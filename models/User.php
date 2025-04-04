@@ -87,7 +87,9 @@ class User extends BaseModel {
      */
     public static function is_admin($user_id)
     {
-        $sql = "SELECT role FROM users WHERE id = {$user_id}";
+        $sql = "SELECT u.role_id, r.role AS role FROM users AS u 
+                INNER JOIN roles AS r ON u.role_id = r.id 
+                WHERE u.id = {$user_id}";
 
         $result = $this->db->query($sql);
 
