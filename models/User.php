@@ -93,7 +93,7 @@ class User extends BaseModel {
 
         $result = $this->db->query($sql);
 
-        return $result['role'] == 'admin' ? true : false;
+        return $result['role'] === 'admin' ? true : false;
     }
 
     /**
