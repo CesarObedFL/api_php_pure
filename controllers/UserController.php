@@ -5,7 +5,7 @@ require_once $_SERVER['DOCUMENT_ROOT'].'/models/User.php';
 
 class UserController {
 
-    public function create() 
+    public static function create() 
     {
         $data = json_decode(file_get_contents('php://input'), true);
 
@@ -28,7 +28,7 @@ class UserController {
         return json_encode(['message' => 'User created successfully!', 'user' => $user]);
     }
 
-    public function read($user_id) 
+    public static function read($user_id) 
     {
         if ( !User::is_admin($user_id) ) {
             http_response_code(403); 
@@ -48,7 +48,7 @@ class UserController {
         echo json_encode([ 'users' => $users ]);
     }
 
-    public function update($user_id, $new_data) {
+    public static function update($user_id, $new_data) {
         $user = User::get_user_by_id($user_id);
 
         if (!$user) {
@@ -64,7 +64,7 @@ class UserController {
 
     }
 
-    public function delete($user_id) {
+    public static function delete($user_id) {
         if ( User::delete('users', $user_id) ) {
             http_response_code(200);
             echo json_encode(['message' => 'User deleted successfully!...']);
