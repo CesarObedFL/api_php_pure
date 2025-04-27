@@ -41,6 +41,11 @@ class Publishing extends BaseModel {
         return $this->description;
     }
 
+    public function get_creation_date()
+    {
+        return $this->creation_date;
+    }
+
     public function set_user_id($user_id)
     {
         $this->user_id = $user_id;
