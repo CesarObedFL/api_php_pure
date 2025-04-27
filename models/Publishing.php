@@ -17,7 +17,38 @@ class Publishing extends BaseModel {
         $this->user_id = (isset($user_id)) ? $this->db->real_escape_string($user_id) : null;
         $this->title = (isset($title)) ? $this->db->real_escape_string($title) : 'whitout title';
         $this->description = (isset($description)) ? $this->db->real_escape_string($description) : 'whitout description';
-             
+
+    }
+
+    // getters and setters
+    public function set_title($title)
+    {
+        $this->title = $title;
+    }
+
+    public function get_title()
+    {
+        return $this->title;
+    }
+
+    public function set_description($description)
+    {
+        $this->description = $description;
+    }
+
+    public function get_description()
+    {
+        return $this->description;
+    }
+
+    public function set_user_id($user_id)
+    {
+        $this->user_id = $user_id;
+    }
+
+    public function get_user_id()
+    {
+        return $this->user_id;
     }
     
 
